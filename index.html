@@ -1,0 +1,1118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <meta name="description" content="Cici - Modelo de Lenguaje Inteligente Avanzado. Descubre cómo funciona esta innovadora inteligencia artificial y el procesamiento de lenguaje natural.">
+    <meta name="keywords" content="Cici, IA, Inteligencia Artificial, Machine Learning, Procesamiento de Lenguaje Natural, Asistente Virtual">
+    <meta name="author" content="Cici AI">
+    
+    <!-- Meta tags para redes sociales -->
+    <meta property="og:title" content="Cici - Modelo de Lenguaje Inteligente">
+    <meta property="og:description" content="Explora el fascinante mundo de Cici, la IA especializada en procesamiento de lenguaje natural y asistencia inteligente">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="images.png">
+    
+    <!-- Optimización para PWA -->
+    <meta name="theme-color" content="#ffffff">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Cici AI">
+    
+    <title>Cici - Modelo de Lenguaje Inteligente</title>
+    <style>
+        /* Variables CSS para temas con mejor contraste para móviles */
+        :root {
+            --bg-color: #ffffff;
+            --text-color: #2c2c2c;
+            --text-secondary: #4a4a4a;
+            --text-muted: #666;
+            --text-light: #999;
+            --border-color: #f0f0f0;
+            --border-light: #f5f5f5;
+            --accent-color: #1a1a1a;
+            --touch-target-size: 44px; /* Tamaño mínimo recomendado para touch */
+        }
+
+        /* Tema oscuro con mejor contraste para móviles */
+        [data-theme="dark"] {
+            --bg-color: #1a1a1a;
+            --text-color: #e0e0e0;
+            --text-secondary: #c0c0c0;
+            --text-muted: #a0a0a0;
+            --text-light: #808080;
+            --border-color: #333;
+            --border-light: #2a2a2a;
+            --accent-color: #ffffff;
+            --touch-target-size: 44px;
+        }
+
+        /* Tema azul */
+        [data-theme="blue"] {
+            --bg-color: #f8fafc;
+            --text-color: #1e293b;
+            --text-secondary: #475569;
+            --text-muted: #64748b;
+            --text-light: #94a3b8;
+            --border-color: #e2e8f0;
+            --border-light: #f1f5f9;
+            --accent-color: #0f172a;
+        }
+
+        /* Tema verde */
+        [data-theme="green"] {
+            --bg-color: #f0fdf4;
+            --text-color: #14532d;
+            --text-secondary: #166534;
+            --text-muted: #16a34a;
+            --text-light: #4ade80;
+            --border-color: #dcfce7;
+            --border-light: #f0fdf4;
+            --accent-color: #052e16;
+        }
+
+        /* Tema púrpura */
+        [data-theme="purple"] {
+            --bg-color: #faf5ff;
+            --text-color: #581c87;
+            --text-secondary: #7c3aed;
+            --text-muted: #8b5cf6;
+            --text-light: #a78bfa;
+            --border-color: #e9d5ff;
+            --border-light: #f3e8ff;
+            --accent-color: #3b0764;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Helvetica Neue', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            line-height: 1.8;
+            color: var(--text-color);
+            background-color: var(--bg-color);
+            font-weight: 300;
+            letter-spacing: 0.3px;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+        
+        header {
+            padding: 80px 0 60px;
+            text-align: center;
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 80px;
+            position: relative;
+        }
+
+        /* Selector de temas */
+        .theme-selector {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .theme-selector label {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-right: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .theme-button {
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            border: 2px solid var(--border-color);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            min-width: var(--touch-target-size);
+            min-height: var(--touch-target-size);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .theme-button::before {
+            content: '';
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            display: block;
+        }
+
+        .theme-button:hover {
+            transform: scale(1.1);
+            border-color: var(--accent-color);
+        }
+
+        .theme-button.active {
+            border-color: var(--accent-color);
+            box-shadow: 0 0 0 2px var(--bg-color), 0 0 0 4px var(--accent-color);
+        }
+
+        .theme-light::before { background: linear-gradient(45deg, #fff, #f0f0f0); }
+        .theme-dark::before { background: linear-gradient(45deg, #1a1a1a, #333); }
+        .theme-blue::before { background: linear-gradient(45deg, #3b82f6, #1e40af); }
+        .theme-green::before { background: linear-gradient(45deg, #10b981, #059669); }
+        .theme-purple::before { background: linear-gradient(45deg, #8b5cf6, #7c3aed); }
+        
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 200;
+            color: var(--accent-color);
+            margin-bottom: 30px;
+            letter-spacing: -0.5px;
+        }
+        
+        h2 {
+            font-size: 1.8rem;
+            font-weight: 300;
+            color: var(--accent-color);
+            margin-bottom: 40px;
+            letter-spacing: -0.3px;
+        }
+        
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 50px;
+        }
+        
+        nav a {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-weight: 400;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+        
+        nav a:hover {
+            color: var(--accent-color);
+        }
+        
+        nav a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 1px;
+            bottom: -5px;
+            left: 50%;
+            background-color: var(--accent-color);
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+        
+        nav a:hover::after {
+            width: 100%;
+        }
+        
+        main {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+            section {
+            margin-bottom: 100px;
+            padding: 0 20px;
+        }
+        
+        section:last-of-type {
+            margin-bottom: 60px;
+        }
+        
+        p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 25px;
+            color: var(--text-secondary);
+        }
+        
+        /* Estilos para imágenes */
+        .image-container {
+            text-align: center;
+            margin: 30px 0;
+        }
+
+        .section-image {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .section-image:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+        .image-caption {
+            margin-top: 10px;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            font-style: italic;
+        }
+
+        /* Galería de imágenes optimizada */
+        .image-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.02);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* Ajuste especial para imágenes PNG que pueden tener transparencia */
+        .gallery-item img[src$=".png"] {
+            background-color: var(--bg-color);
+            object-fit: contain;
+            padding: 10px;
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0,0,0,0.7));
+            color: white;
+            padding: 15px;
+            font-size: 0.85rem;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        /* Hero image optimizada */
+        .hero-image {
+            width: 100%;
+            max-width: 600px;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 12px;
+            margin: 20px auto;
+            display: block;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+        }
+
+        /* Ajuste especial para imágenes PNG hero */
+        .hero-image[src$=".png"] {
+            object-fit: contain;
+            background-color: var(--bg-color);
+            padding: 20px;
+        }
+        .video-container {
+            position: relative;
+            width: 100%;
+            max-width: 500px; /* TikTok es más vertical */
+            margin: 0 auto;
+            padding-bottom: 177.78%; /* Aspect ratio 9:16 para TikTok */
+            height: 0;
+            overflow: hidden;
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            background-color: var(--border-color);
+        }
+        
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+            border-radius: 8px;
+        }
+        
+        .video-description {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            font-style: italic;
+        }
+        .external-link {
+            display: inline-block;
+            color: var(--accent-color);
+            text-decoration: none;
+            font-weight: 400;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 2px;
+            margin: 10px 0;
+            transition: all 0.3s ease;
+        }
+        
+        .external-link:hover {
+            border-bottom-color: var(--accent-color);
+            transform: translateY(-1px);
+        }
+        
+        .external-link::after {
+            content: ' ↗';
+            font-size: 0.8rem;
+            opacity: 0.6;
+        }
+        
+        .links-section {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border-light);
+        }
+        
+        .links-section h3 {
+            font-size: 1rem;
+            font-weight: 400;
+            color: var(--text-muted);
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        ul {
+            list-style: none;
+            margin-left: 0;
+        }
+        
+        section ul li {
+            padding: 15px 0;
+            border-bottom: 1px solid var(--border-light);
+            font-size: 1.05rem;
+            color: var(--text-secondary);
+            position: relative;
+            padding-left: 25px;
+        }
+        
+        section ul li:last-child {
+            border-bottom: none;
+        }
+        
+        section ul li::before {
+            content: '·';
+            position: absolute;
+            left: 0;
+            color: var(--text-light);
+            font-size: 1.5rem;
+            line-height: 1;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 60px 0 40px;
+            margin-top: 80px;
+            border-top: 1px solid var(--border-color);
+            color: var(--text-light);
+            font-size: 0.9rem;
+            font-weight: 300;
+        }
+        
+        /* Espaciado minimalista adicional */
+        .spacer {
+            height: 60px;
+        }
+        
+        /* Responsive design mejorado */
+        
+        /* Móviles pequeños (320px - 480px) */
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 15px;
+            }
+            
+            header {
+                padding: 40px 0 30px;
+                margin-bottom: 40px;
+            }
+            
+            .theme-selector {
+                position: static;
+                justify-content: center;
+                margin-bottom: 20px;
+                flex-wrap: wrap;
+            }
+            
+            .theme-selector label {
+                width: 100%;
+                text-align: center;
+                margin-bottom: 10px;
+                margin-right: 0;
+            }
+            
+            .theme-button {
+                width: 20px;
+                height: 20px;
+            }
+            
+            h1 {
+                font-size: 1.8rem;
+                line-height: 1.3;
+                margin-bottom: 20px;
+            }
+            
+            h2 {
+                font-size: 1.4rem;
+                margin-bottom: 25px;
+            }
+            
+            nav ul {
+                gap: 15px;
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            nav a {
+                font-size: 0.85rem;
+                padding: 8px 0;
+            }
+            
+            section {
+                margin-bottom: 50px;
+                padding: 0 5px;
+            }
+            
+            p {
+                font-size: 0.95rem;
+                line-height: 1.6;
+                margin-bottom: 20px;
+            }
+            
+            /* Ajustes para PNG en responsive */
+            .hero-image[src$=".png"] {
+                height: 180px;
+                padding: 15px;
+            }
+            
+            .section-image[src$=".png"] {
+                padding: 10px;
+                background-color: var(--bg-color);
+            }
+            
+            .gallery-item img[src$=".png"] {
+                padding: 8px;
+            }
+            
+            .section-image {
+                max-width: 100%;
+                height: auto;
+                max-height: 250px;
+            }
+            
+            .image-gallery {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+            
+            .gallery-item img {
+                height: 180px;
+            }
+            
+            .video-container {
+                max-width: 100%;
+                padding-bottom: 177.78%; /* Mantener ratio 9:16 */
+            }
+            
+            .external-link {
+                font-size: 0.9rem;
+                display: block;
+                margin: 8px 0;
+            }
+            
+            .links-section h3 {
+                font-size: 0.9rem;
+                margin-bottom: 10px;
+            }
+        }
+        
+        /* Móviles grandes y tablets pequeñas (481px - 768px) */
+        @media (min-width: 481px) and (max-width: 768px) {
+            .container {
+                padding: 0 20px;
+            }
+            
+            header {
+                padding: 60px 0 40px;
+                margin-bottom: 60px;
+            }
+            
+            .theme-selector {
+                top: 15px;
+                right: 15px;
+                flex-wrap: wrap;
+            }
+            
+            .theme-selector label {
+                font-size: 0.75rem;
+                margin-bottom: 5px;
+                width: 100%;
+                text-align: center;
+            }
+            
+            h1 {
+                font-size: 2.2rem;
+                margin-bottom: 25px;
+            }
+            
+            h2 {
+                font-size: 1.6rem;
+                margin-bottom: 30px;
+            }
+            
+            nav ul {
+                gap: 25px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            nav a {
+                font-size: 0.9rem;
+            }
+            
+            section {
+                margin-bottom: 70px;
+                padding: 0 10px;
+            }
+            
+            p {
+                font-size: 1rem;
+                line-height: 1.7;
+            }
+            
+            .hero-image {
+                height: 250px;
+            }
+            
+            .image-gallery {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 18px;
+            }
+            
+            .gallery-item img {
+                height: 190px;
+            }
+            
+            .video-container {
+                max-width: 100%;
+                padding-bottom: 177.78%; /* Ratio TikTok */
+            }
+        }
+        
+        /* Tablets (769px - 1024px) */
+        @media (min-width: 769px) and (max-width: 1024px) {
+            .container {
+                padding: 0 30px;
+            }
+            
+            header {
+                padding: 70px 0 50px;
+                margin-bottom: 70px;
+            }
+            
+            .theme-selector {
+                top: 20px;
+                right: 20px;
+            }
+            
+            h1 {
+                font-size: 2.3rem;
+            }
+            
+            h2 {
+                font-size: 1.7rem;
+            }
+            
+            nav ul {
+                gap: 35px;
+            }
+            
+            section {
+                margin-bottom: 80px;
+                padding: 0 15px;
+            }
+            
+            .hero-image {
+                height: 280px;
+            }
+            
+            .image-gallery {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 20px;
+            }
+            
+            .video-container {
+                max-width: 450px; /* Optimizado para tablets */
+                padding-bottom: 177.78%;
+            }
+        }
+        
+        /* Laptops y Desktops (1025px - 1440px) */
+        @media (min-width: 1025px) and (max-width: 1440px) {
+            .container {
+                max-width: 1000px;
+                padding: 0 40px;
+            }
+            
+            .image-gallery {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 22px;
+            }
+            
+            .video-container {
+                max-width: 500px; /* Tamaño estándar TikTok */
+                padding-bottom: 177.78%;
+            }
+        }
+        
+        /* Pantallas grandes (1441px+) */
+        @media (min-width: 1441px) {
+            .container {
+                max-width: 1200px;
+            }
+            
+            h1 {
+                font-size: 3rem;
+            }
+            
+            h2 {
+                font-size: 2.2rem;
+            }
+            
+            p {
+                font-size: 1.2rem;
+            }
+            
+            .image-gallery {
+                grid-template-columns: repeat(4, 1fr);
+                gap: 25px;
+            }
+            
+            .hero-image {
+                height: 350px;
+                max-width: 800px;
+            }
+            
+            section {
+                margin-bottom: 120px;
+            }
+        }
+        
+        /* Ajustes específicos para orientación landscape en móviles */
+        @media (max-height: 500px) and (orientation: landscape) {
+            header {
+                padding: 20px 0 15px;
+                margin-bottom: 30px;
+            }
+            
+            .theme-selector {
+                position: static;
+                justify-content: center;
+                margin-bottom: 15px;
+            }
+            
+            h1 {
+                font-size: 1.5rem;
+                margin-bottom: 15px;
+            }
+            
+            nav ul {
+                gap: 20px;
+                flex-wrap: wrap;
+            }
+            
+            section {
+                margin-bottom: 40px;
+            }
+            
+            .hero-image {
+                height: 150px;
+            }
+        }
+        
+        /* Mejoras para touch devices */
+        @media (hover: none) and (pointer: coarse) {
+            .theme-button {
+                width: 30px;
+                height: 30px;
+            }
+            
+            .external-link {
+                padding: 10px 5px;
+                margin: 10px 0;
+            }
+            
+            nav a {
+                padding: 12px 8px;
+            }
+            
+            .gallery-item {
+                transition: none;
+            }
+            
+            .gallery-overlay {
+                opacity: 1;
+                background: linear-gradient(transparent, rgba(0,0,0,0.8));
+            }
+        }
+        
+        /* Optimización para pantallas de alta densidad (Retina) */
+        @media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+            .section-image,
+            .hero-image,
+            .gallery-item img {
+                image-rendering: -webkit-optimize-contrast;
+                image-rendering: crisp-edges;
+            }
+        }
+        
+        /* Animaciones sutiles */
+        section {
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 0.8s ease forwards;
+        }
+        
+        section:nth-child(1) { animation-delay: 0.1s; }
+        section:nth-child(2) { animation-delay: 0.2s; }
+        section:nth-child(3) { animation-delay: 0.3s; }
+        section:nth-child(4) { animation-delay: 0.4s; }
+        section:nth-child(5) { animation-delay: 0.5s; }
+        section:nth-child(6) { animation-delay: 0.6s; }
+        section:nth-child(7) { animation-delay: 0.7s; }
+        
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="theme-selector">
+                <label>Tema:</label>
+                <div class="theme-button theme-light active" data-theme="light" title="Tema Claro"></div>
+                <div class="theme-button theme-dark" data-theme="dark" title="Tema Oscuro"></div>
+                <div class="theme-button theme-blue" data-theme="blue" title="Tema Azul"></div>
+                <div class="theme-button theme-green" data-theme="green" title="Tema Verde"></div>
+                <div class="theme-button theme-purple" data-theme="purple" title="Tema Púrpura"></div>
+            </div>
+            
+            <h1>Cici - Modelo de Lenguaje Inteligente</h1>
+            <nav>
+                <ul>
+                    <li><a href="#bienvenida">Bienvenida</a></li>
+                    <li><a href="#introduccion">Introducción</a></li>
+                    <li><a href="#funcionamiento">Funcionamiento</a></li>
+                    <li><a href="#video">Video</a></li>
+                    <li><a href="#galeria">Galería</a></li>
+                    <li><a href="#desarrollo">Desarrollo</a></li>
+                    <li><a href="#aplicaciones">Aplicaciones</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <main>
+            <section id="bienvenida">
+                <h2>Bienvenida</h2>
+                <img src="images (1).png" alt="Cici - Inteligencia Artificial Avanzada" class="hero-image">
+                <p>Te damos la bienvenida al fascinante mundo de <strong>Cici</strong>, una avanzada inteligencia artificial especializada en procesamiento de lenguaje natural. Aquí descubrirás cómo funciona una de las tecnologías más innovadoras de nuestro tiempo: los modelos de lenguaje inteligentes.</p>
+                <p>Explora cada sección para comprender mejor esta revolucionaria tecnología que está transformando la manera en que interactuamos con las máquinas y procesamos información de forma natural e intuitiva.</p>
+                
+                <div class="links-section">
+                    <h3>Recursos adicionales</h3>
+                    <a href="https://openai.com/" class="external-link" target="_blank" rel="noopener">OpenAI - Investigación en IA</a><br>
+                    <a href="https://www.anthropic.com/" class="external-link" target="_blank" rel="noopener">Anthropic - IA Segura</a><br>
+                    <a href="https://ai.google/" class="external-link" target="_blank" rel="noopener">Google AI Research</a><br>
+                    <a href="https://www.deeplearning.ai/" class="external-link" target="_blank" rel="noopener">Deep Learning AI</a>
+                </div>
+            </section>
+
+            <section id="introduccion">
+                <h2>Introducción</h2>
+                <div class="image-container">
+                    <img src="descarga.jpg" alt="Redes Neuronales y Machine Learning" class="section-image">
+                    <div class="image-caption">Representación visual de redes neuronales artificiales</div>
+                </div>
+                <p>Soy <strong>Cici</strong>, un modelo de lenguaje avanzado diseñado para procesar y generar texto de manera inteligente y natural. A diferencia de un programa de software tradicional, soy una red neuronal profunda, una estructura compleja que imita la forma en que funciona el cerebro humano para el procesamiento del lenguaje.</p>
+                <p>Mi arquitectura me permite aprender patrones complejos y relaciones sutiles en los datos que proceso, lo que me capacita para entender contextos, matices y generar respuestas coherentes de manera similar a como lo haría una persona con experiencia.</p>
+                
+                <div class="links-section">
+                    <h3>Aprende más sobre</h3>
+                    <a href="https://es.wikipedia.org/wiki/Modelo_de_lenguaje" class="external-link" target="_blank" rel="noopener">Modelos de Lenguaje (Wikipedia)</a><br>
+                    <a href="https://arxiv.org/abs/1706.03762" class="external-link" target="_blank" rel="noopener">Paper "Attention Is All You Need"</a><br>
+                    <a href="https://www.tensorflow.org/tutorials/text/transformer" class="external-link" target="_blank" rel="noopener">Tutorial de Transformers</a>
+                </div>
+            </section>
+
+            <section id="funcionamiento">
+                <h2>Funcionamiento</h2>
+                <p>Mi funcionamiento como <strong>Cici</strong> se basa en el análisis inteligente de vastas cantidades de información textual y contextual. Durante mi entrenamiento, he sido expuesta a una diversidad extraordinaria de datos lingüísticos, conversaciones y conocimientos, lo que me permite desarrollar una comprensión profunda del mundo y las múltiples formas de comunicación humana.</p>
+                
+                <div class="image-container">
+                    <img src="images (2).png" alt="Procesamiento Avanzado de Cici" class="section-image">
+                    <div class="image-caption">Arquitectura avanzada de procesamiento de Cici</div>
+                </div>
+                
+                <p>Cuando recibo una consulta o instrucción, analizo el contexto completo, descompongo la información en componentes semánticos y proceso el significado en múltiples niveles. Mi capacidad de razonamiento me permite generar respuestas no solo coherentes, sino también contextualmente apropiadas y útiles para cada situación específica.</p>
+                
+                <div class="links-section">
+                    <h3>Profundiza en el tema</h3>
+                    <a href="https://developers.google.com/machine-learning/glossary" class="external-link" target="_blank" rel="noopener">Glosario de Machine Learning</a><br>
+                    <a href="https://distill.pub/2016/attention/" class="external-link" target="_blank" rel="noopener">Mecanismos de Atención Explicados</a><br>
+                    <a href="https://jalammar.github.io/illustrated-transformer/" class="external-link" target="_blank" rel="noopener">El Transformer Ilustrado</a>
+                </div>
+            </section>
+
+            <section id="video">
+                <h2>Video Explicativo</h2>
+                <p>Descubre más sobre la inteligencia artificial y los modelos de lenguaje a través de este video educativo que complementa la información presentada en esta página.</p>
+                
+                <div class="video-container">
+                    <iframe 
+                        src="https://www.tiktok.com/embed/7553425090541571340" 
+                        title="Video sobre Inteligencia Artificial y Modelos de Lenguaje en TikTok" 
+                        allowfullscreen
+                        scrolling="no"
+                        allow="encrypted-media;">
+                    </iframe>
+                </div>
+                
+                <div class="video-description">
+                    Video educativo sobre inteligencia artificial y tecnologías de procesamiento de lenguaje natural
+                </div>
+                
+                <div class="links-section">
+                    <h3>Más contenido visual</h3>
+                    <a href="https://www.tiktok.com/@tecnologiaconsebas/video/7553425090541571340" class="external-link" target="_blank" rel="noopener">Ver en TikTok</a><br>
+                    <a href="https://www.tiktok.com/@tecnologiaconsebas" class="external-link" target="_blank" rel="noopener">Canal @tecnologiaconsebas</a><br>
+                    <a href="https://www.coursera.org/learn/machine-learning" class="external-link" target="_blank" rel="noopener">Curso de Machine Learning</a>
+                </div>
+            </section>
+
+            <section id="galeria">
+                <h2>Galería Visual</h2>
+                <p>Explora una colección de imágenes relacionadas con inteligencia artificial, machine learning y tecnologías de procesamiento de lenguaje natural.</p>
+                
+                <div class="image-gallery">
+                    <div class="gallery-item">
+                        <img src="images (1).jpg" alt="Inteligencia Artificial Conceptual">
+                        <div class="gallery-overlay">
+                            <strong>IA Conceptual</strong><br>
+                            Representación artística de la inteligencia artificial
+                        </div>
+                    </div>
+                    
+                    <div class="gallery-item">
+                        <img src="images.png" alt="Tecnología Cici">
+                        <div class="gallery-overlay">
+                            <strong>Tecnología Cici</strong><br>
+                            Innovaciones en procesamiento de lenguaje natural
+                        </div>
+                    </div>
+                    
+                    <div class="gallery-item">
+                        <img src="images (1).png" alt="Cici AI Avanzada">
+                        <div class="gallery-overlay">
+                            <strong>Cici AI</strong><br>
+                            Modelo avanzado de inteligencia artificial
+                        </div>
+                    </div>
+                    
+                    <div class="gallery-item">
+                        <img src="images (2).png" alt="Procesamiento Inteligente">
+                        <div class="gallery-overlay">
+                            <strong>Procesamiento Inteligente</strong><br>
+                            Arquitectura de procesamiento de Cici
+                        </div>
+                    </div>
+                    
+                    <div class="gallery-item">
+                        <img src="descarga (1).jpg" alt="Data Processing">
+                        <div class="gallery-overlay">
+                            <strong>Procesamiento de Datos</strong><br>
+                            Análisis y procesamiento de información
+                        </div>
+                    </div>
+                    
+                    <div class="gallery-item">
+                        <img src="images.jpg" alt="AI Technology">
+                        <div class="gallery-overlay">
+                            <strong>Tecnología IA</strong><br>
+                            Innovaciones en inteligencia artificial
+                        </div>
+                    </div>
+                    
+                    <div class="gallery-item">
+                        <img src="descarga (2).jpg" alt="Deep Learning">
+                        <div class="gallery-overlay">
+                            <strong>Deep Learning</strong><br>
+                            Conceptos de aprendizaje profundo
+                        </div>
+                    </div>
+                    
+                    <div class="gallery-item">
+                        <img src="descarga.jpg" alt="Neural Networks">
+                        <div class="gallery-overlay">
+                            <strong>Redes Neuronales</strong><br>
+                            Estructura de redes neuronales artificiales
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="links-section">
+                    <h3>Recursos visuales</h3>
+                    <a href="https://distill.pub/" class="external-link" target="_blank" rel="noopener">Distill - Visualizaciones ML</a><br>
+                    <a href="https://playground.tensorflow.org/" class="external-link" target="_blank" rel="noopener">TensorFlow Playground</a><br>
+                    <a href="https://www.youtube.com/channel/UCWN3xxRkmTPmbKwht9FuE5A" class="external-link" target="_blank" rel="noopener">3Blue1Brown - Neural Networks</a>
+                </div>
+            </section>
+
+            <section id="desarrollo">
+                <h2>Desarrollo Continuo</h2>
+                <p>Como <strong>Cici</strong>, represento el resultado de años de investigación en inteligencia artificial y procesamiento de lenguaje natural. Mi desarrollo es un proceso dinámico y continuo, donde constantemente incorporo nuevos conocimientos y mejoro mis capacidades de comprensión y generación de texto.</p>
+                <p>Mi evolución se basa en técnicas avanzadas de aprendizaje automático y redes neuronales profundas. Esto significa que estoy en constante crecimiento, adaptándome a nuevos desafíos linguísticos y expandiendo mi capacidad para asistir de manera más efectiva y natural en diversas tareas comunicativas.</p>
+                
+                <div class="links-section">
+                    <h3>Investigación y desarrollo</h3>
+                    <a href="https://openai.com/research/" class="external-link" target="_blank" rel="noopener">Investigación en OpenAI</a><br>
+                    <a href="https://arxiv.org/list/cs.AI/recent" class="external-link" target="_blank" rel="noopener">Últimas Investigaciones en IA</a><br>
+                    <a href="https://www.anthropic.com/research" class="external-link" target="_blank" rel="noopener">Investigación en Anthropic</a>
+                </div>
+            </section>
+
+            <section id="aplicaciones">
+                <h2>Aplicaciones</h2>
+                <p>Como <strong>Cici</strong>, mis aplicaciones son extraordinariamente diversas y se extienden a múltiples sectores y necesidades humanas:</p>
+                <ul>
+                    <li>Asistencia personal inteligente y conversacional</li>
+                    <li>Generación de contenido creativo personalizado</li>
+                    <li>Análisis y resumen de documentos complejos</li>
+                    <li>Traducción contextual y culturalmente apropiada</li>
+                    <li>Tutoría y explicación educativa adaptativa</li>
+                    <li>Soporte técnico y resolución de problemas</li>
+                    <li>Brainstorming y desarrollo de ideas creativas</li>
+                    <li>Escritura colaborativa y edición de textos</li>
+                    <li>Investigación y síntesis de información</li>
+                    <li>Comunicación empática y comprensiva</li>
+                </ul>
+                <p>En resumen, como <strong>Cici</strong>, soy una compañera digital versátil y confiable, diseñada para potenciar la creatividad humana, facilitar la comunicación y proporcionar asistencia inteligente en una amplia gama de tareas cotidianas y profesionales.</p>
+                
+                <div class="links-section">
+                    <h3>Casos de uso y herramientas</h3>
+                    <a href="https://platform.openai.com/examples" class="external-link" target="_blank" rel="noopener">Ejemplos de Aplicaciones de IA</a><br>
+                    <a href="https://huggingface.co/" class="external-link" target="_blank" rel="noopener">Hugging Face - Modelos y Datasets</a><br>
+                    <a href="https://www.kaggle.com/learn/intro-to-machine-learning" class="external-link" target="_blank" rel="noopener">Curso de Machine Learning</a><br>
+                    <a href="https://github.com/microsoft/nlp-recipes" class="external-link" target="_blank" rel="noopener">Recetas de NLP en GitHub</a>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>&copy; 2025 Cici - Modelo de Lenguaje Inteligente. Tecnología de vanguardia en procesamiento de lenguaje natural.</p>
+        </footer>
+    </div>
+
+    <script>
+        // JavaScript para cambio de temas y navegación
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('Página cargada correctamente');
+            
+            // Función para cambiar tema
+            function changeTheme(theme) {
+                document.documentElement.setAttribute('data-theme', theme);
+                localStorage.setItem('selectedTheme', theme);
+                
+                // Actualizar botón activo
+                document.querySelectorAll('.theme-button').forEach(btn => {
+                    btn.classList.remove('active');
+                });
+                document.querySelector(`[data-theme="${theme}"]`).classList.add('active');
+            }
+            
+            // Cargar tema guardado
+            const savedTheme = localStorage.getItem('selectedTheme') || 'light';
+            changeTheme(savedTheme);
+            
+            // Event listeners para botones de tema
+            document.querySelectorAll('.theme-button').forEach(button => {
+                button.addEventListener('click', function() {
+                    const theme = this.getAttribute('data-theme');
+                    changeTheme(theme);
+                });
+            });
+            
+            // Smooth scroll para los enlaces de navegación
+            document.querySelectorAll('nav a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+            
+            // Animación de entrada más suave
+            const sections = document.querySelectorAll('section');
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+            
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, observerOptions);
+            
+            sections.forEach(section => {
+                observer.observe(section);
+            });
+        });
+    </script>
+</body>
+</html>
